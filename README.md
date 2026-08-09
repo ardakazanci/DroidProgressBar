@@ -1,14 +1,6 @@
 # Droid Progress Bar
 
 <p align="center">
-  <img src="src/main/resources/META-INF/pluginIcon.svg" width="96" alt="Droid Progress Bar icon">
-</p>
-
-<p align="center">
-  <img src="src/main/resources/loader/droid-loader.gif" width="160" alt="Animated Droid progress loader">
-</p>
-
-<p align="center">
   <a href="https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true">
     <img src="https://img.shields.io/badge/JetBrains_Marketplace-Install-000000?logo=jetbrains" alt="Install from JetBrains Marketplace">
   </a>
@@ -22,8 +14,6 @@ Droid Progress Bar replaces supported horizontal progress indicators in Android 
 It retains the IDE's existing progress values, text, cancellation controls, and light/dark theme compatibility.
 
 [![Droid Progress Bar preview](docs/marketplace/droid-progress-bar-preview.png)](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true)
-
-Copyright (c) 2026 Arda Kazancı. The source code is available under the [MIT License](LICENSE). Android robot-derived artwork is covered separately in [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
@@ -61,5 +51,7 @@ The installable ZIP is generated under `build/distributions/`.
 ## License
 
 The plugin source code is distributed under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for Android robot artwork attribution.
+
+Copyright (c) 2026 Arda Kazancı. The source code is available under the [MIT License](LICENSE). Android robot-derived artwork is covered separately in [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 Android is a trademark of Google LLC.
