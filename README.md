@@ -8,9 +8,20 @@
   <img src="src/main/resources/loader/droid-loader.gif" width="160" alt="Animated Droid progress loader">
 </p>
 
+<p align="center">
+  <a href="https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true">
+    <img src="https://img.shields.io/badge/JetBrains_Marketplace-Install-000000?logo=jetbrains" alt="Install from JetBrains Marketplace">
+  </a>
+  <a href="https://buymeacoffee.com/ardakazanci">
+    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=000000" alt="Support on Buy Me a Coffee">
+  </a>
+</p>
+
 Droid Progress Bar replaces supported horizontal progress indicators in Android Studio and other IntelliJ-based IDEs with an animated Droid character.
 
 It retains the IDE's existing progress values, text, cancellation controls, and light/dark theme compatibility.
+
+[![Droid Progress Bar preview](docs/marketplace/droid-progress-bar-preview.png)](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true)
 
 Copyright (c) 2026 Arda Kazancı. The source code is available under the [MIT License](LICENSE). Android robot-derived artwork is covered separately in [Third-party notices](THIRD_PARTY_NOTICES.md).
 
