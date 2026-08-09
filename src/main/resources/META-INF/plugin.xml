@@ -1,33 +1,38 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
-<idea-plugin>
+<idea-plugin require-restart="true">
     <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
-    <id>dev.ardakazanci.droidprogress.droid-progress-bar</id>
+    <id>dev.ardakazanci.droidprogress</id>
 
     <!-- Public plugin name should be written in Title Case.
      Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
-    <name>Droid-progress-bar</name>
+    <name>Droid Progress Bar</name>
 
     <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+    <vendor email="nkflx2@gmail.com" url="https://github.com/ardakazanci/DroidProgressBar">Arda Kazancı</vendor>
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
+        Animated Droid progress indicators for IntelliJ-based IDEs.<br><br>
+        Replaces supported horizontal progress bars with an animated character while retaining progress values,
+        text, cancellation controls, and light/dark theme compatibility.<br><br>
+        The Android robot is reproduced or modified from work created and shared by Google and used according to
+        terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0
+        Attribution License</a>.<br>
+        Android is a trademark of Google LLC.
         ]]></description>
 
     <!-- Product and plugin compatibility requirements.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyMessageBundle</resource-bundle>
-
-    <!-- Extensions defined by the plugin.
-         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow id="MyToolWindow" factoryClass="dev.ardakazanci.droidprogress.MyToolWindowFactory"
-                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
-    </extensions>
+    <applicationListeners>
+        <listener class="dev.ardakazanci.droidprogress.ui.ProgressBarUiInstaller"
+                  topic="com.intellij.ide.AppLifecycleListener"/>
+        <listener class="dev.ardakazanci.droidprogress.ui.ProgressBarUiInstaller"
+                  topic="com.intellij.ide.ui.LafManagerListener"/>
+        <listener class="dev.ardakazanci.droidprogress.ui.ProgressBarUiInstaller"
+                  topic="com.intellij.openapi.application.ApplicationActivationListener"/>
+    </applicationListeners>
 
 </idea-plugin>
