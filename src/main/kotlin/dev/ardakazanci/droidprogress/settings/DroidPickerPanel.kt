@@ -1,5 +1,6 @@
 package dev.ardakazanci.droidprogress.settings
 
+import com.intellij.ui.components.JBCheckBox
 import com.intellij.ui.components.JBLabel
 import com.intellij.util.ui.JBFont
 import com.intellij.util.ui.JBUI
@@ -16,8 +17,9 @@ import javax.swing.JPanel
 import javax.swing.JProgressBar
 import javax.swing.Timer
 
-/** Lets the user cast a character and see it perform in real progress bars before applying the choice. */
-internal class DroidPickerPanel(initialStyle: DroidStyle) : JPanel(BorderLayout()) {
+/** Lets the user turn the Droid on or off, cast a character, and see it perform in real progress bars before applying. */
+internal class DroidPickerPanel(initialStyle: DroidStyle, initiallyShown: Boolean) : JPanel(BorderLayout()) {
+    internal val toggle = JBCheckBox("Show the Droid on progress bars", initiallyShown)
     internal val cards = DroidStyle.entries.map(::DroidCard)
     private val description = JBLabel().apply { foreground = UIUtil.getContextHelpForeground() }
     private val buildPreview = PreviewBar()
@@ -32,6 +34,12 @@ internal class DroidPickerPanel(initialStyle: DroidStyle) : JPanel(BorderLayout(
             repaint()
         }
 
+    var showsDroid: Boolean
+        get() = toggle.isSelected
+        set(value) {
+            toggle.isSelected = value
+        }
+
     init {
         val group = ButtonGroup()
         for (card in cards) {
@@ -40,6 +48,14 @@ internal class DroidPickerPanel(initialStyle: DroidStyle) : JPanel(BorderLayout(
         }
         add(createContent(), BorderLayout.NORTH)
         selectedStyle = initialStyle
+        toggle.addItemListener { updateAvailability() }
+        updateAvailability()
+    }
+
+    private fun updateAvailability() {
+        for (component in cards + description) component.isEnabled = showsDroid
+        revalidate()
+        repaint()
     }
 
     override fun addNotify() {
@@ -55,12 +71,13 @@ internal class DroidPickerPanel(initialStyle: DroidStyle) : JPanel(BorderLayout(
     private fun createContent(): JComponent = JPanel(GridBagLayout()).apply {
         val cardRow = JPanel(GridLayout(1, 0, JBUI.scale(8), 0)).apply { cards.forEach(::add) }
 
-        addRow(JBLabel("Pick your Droid").apply { font = JBFont.h3().asBold() }, row = 0)
-        addRow(cardRow, row = 1, top = 12, fill = false)
-        addRow(description, row = 2, top = 10)
-        addRow(JBLabel("Live preview").apply { font = JBFont.label().asBold() }, row = 3, top = 24)
-        addRow(previewRow("Building", buildPreview), row = 4, top = 8)
-        addRow(previewRow("Indexing", indexingPreview), row = 5, top = 4)
+        addRow(toggle, row = 0)
+        addRow(JBLabel("Pick your Droid").apply { font = JBFont.h3().asBold() }, row = 1, top = 16)
+        addRow(cardRow, row = 2, top = 12, fill = false)
+        addRow(description, row = 3, top = 10)
+        addRow(JBLabel("Live preview").apply { font = JBFont.label().asBold() }, row = 4, top = 24)
+        addRow(previewRow("Building", buildPreview), row = 5, top = 8)
+        addRow(previewRow("Indexing", indexingPreview), row = 6, top = 4)
     }
 
     private fun previewRow(title: String, bar: JProgressBar): JComponent = JPanel(BorderLayout()).apply {
@@ -80,10 +97,10 @@ internal class DroidPickerPanel(initialStyle: DroidStyle) : JPanel(BorderLayout(
         add(component, constraints)
     }
 
-    /** Shows the character being considered, not the saved one, and keeps doing so when the theme changes. */
+    /** Shows the choices being considered, not the saved ones, and keeps doing so when the theme changes. */
     private inner class PreviewBar : JProgressBar(0, 100) {
         override fun updateUI() {
-            setUI(DroidProgressBarUi { selectedStyle })
+            setUI(DroidProgressBarUi { selectedStyle.takeIf { showsDroid } })
         }
     }
 

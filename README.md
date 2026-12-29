@@ -22,6 +22,7 @@ It retains the IDE's existing progress values, text, cancellation controls, and 
 - Sharp vector drawing at every display scale
 - A thin track and fill in your theme's colors that show how far a task has come
 - Green, red, and yellow fills that keep test results visible in the test runner
+- A setting to turn the Droid off without a restart
 - Transparent background in light and dark IDE themes
 - Existing progress text and cancellation behavior remain intact
 
@@ -32,6 +33,8 @@ It retains the IDE's existing progress values, text, cancellation controls, and 
 ## Pick your Droid
 
 Open **Settings | Appearance & Behavior | Droid Progress Bar** and choose a character. The live preview shows it before you apply the change.
+
+To bring back the IDE's own progress bars, clear **Show the Droid on progress bars** on the same page. The change takes effect without a restart.
 
 ![Choosing a Droid character in the settings page](docs/marketplace/droid-characters.gif)
 

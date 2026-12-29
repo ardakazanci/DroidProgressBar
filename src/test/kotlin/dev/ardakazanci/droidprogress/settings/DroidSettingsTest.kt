@@ -9,13 +9,48 @@ class DroidSettingsTest : BasePlatformTestCase() {
     override fun tearDown() {
         try {
             DroidSettings.getInstance().style = DroidStyle.DEFAULT
+            DroidSettings.getInstance().showsDroid = true
         } finally {
             super.tearDown()
         }
     }
 
-    fun `test Smart Droid is the default`() {
+    fun `test Smart Droid is on by default`() {
+        assertTrue(DroidSettings.getInstance().showsDroid)
         assertEquals(DroidStyle.SMART, DroidSettings.currentStyle())
+    }
+
+    fun `test turning the Droid off survives saving and loading and keeps the character`() {
+        val saved = DroidSettings().apply {
+            style = DroidStyle.DANCER
+            showsDroid = false
+        }
+
+        val restored = DroidSettings()
+        restored.loadState(XmlSerializer.deserialize(XmlSerializer.serialize(saved.state), DroidSettings.Options::class.java))
+
+        assertFalse(restored.showsDroid)
+        assertEquals(DroidStyle.DANCER, restored.style)
+    }
+
+    fun `test the Droid is only turned off when applied`() {
+        val page = DroidSettingsConfigurable()
+        val panel = page.createComponent() as DroidPickerPanel
+
+        panel.toggle.doClick()
+        assertTrue(page.isModified)
+        assertTrue("The cards have no effect while the Droid is off", panel.cards.none { it.isEnabled })
+        assertEquals(DroidStyle.SMART, DroidSettings.currentStyle())
+
+        page.reset()
+        assertFalse(page.isModified)
+        assertTrue(panel.cards.all { it.isEnabled })
+
+        panel.toggle.doClick()
+        page.apply()
+        assertFalse(page.isModified)
+        assertNull(DroidSettings.currentStyle())
+        page.disposeUIResources()
     }
 
     fun `test the choice survives saving and loading`() {

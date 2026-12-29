@@ -20,12 +20,12 @@ import javax.swing.plaf.basic.BasicProgressBarUI
 import kotlin.math.roundToInt
 
 class DroidProgressBarUi internal constructor(
-    private val currentStyle: () -> DroidStyle,
+    private val currentStyle: () -> DroidStyle?,
 ) : BasicProgressBarUI() {
     private var wasOpaque = true
     private var animation: DroidAnimation? = null
 
-    /** The IDE's own style, installed only while the Droid does not suit the bar. */
+    /** The IDE's own style, installed only while the Droid is turned off or does not suit the bar. */
     private var ideUi: ComponentUI? = null
     private var isIdeUiPainting = false
 
@@ -50,7 +50,7 @@ class DroidProgressBarUi internal constructor(
     override fun getPreferredSize(component: JComponent): Dimension {
         // The IDE's style measures itself while painting. A thin bar still asks for the Droid's height otherwise,
         // so that it can grow back when there is room.
-        if (isIdeUiPainting || !hasDroidOrientation(component)) {
+        if (isIdeUiPainting || !suitsDroid(component)) {
             selectIdeUi(component)?.getPreferredSize(component)?.let { return it }
         }
         val platformSize = super.getPreferredSize(component)
@@ -77,7 +77,7 @@ class DroidProgressBarUi internal constructor(
 
     /** Switches between the Droid and the IDE's style, and returns the latter while it is in use. */
     private fun selectIdeUi(component: JComponent): ComponentUI? {
-        val needsIdeUi = !hasDroidOrientation(component) || isTooThin()
+        val needsIdeUi = !suitsDroid(component) || isTooThin()
         val current = ideUi
         if (needsIdeUi && current == null) {
             animation?.stop()
@@ -93,7 +93,7 @@ class DroidProgressBarUi internal constructor(
     }
 
     override fun paintDeterminate(graphics: Graphics, component: JComponent) {
-        val move = currentStyle().determinateMove
+        val move = currentStyle()?.determinateMove ?: return
         val track = trackBounds()
         if (track.width <= 0 || track.height <= 0) return
 
@@ -114,7 +114,7 @@ class DroidProgressBarUi internal constructor(
     }
 
     override fun paintIndeterminate(graphics: Graphics, component: JComponent) {
-        val move = currentStyle().indeterminateMove
+        val move = currentStyle()?.indeterminateMove ?: return
         val track = trackBounds()
         val iconSize = iconSizeFor(track.width, track.height, move)
         if (iconSize.width <= 0 || iconSize.height <= 0) return
@@ -125,7 +125,7 @@ class DroidProgressBarUi internal constructor(
         paintProgressString(graphics, track)
     }
 
-    private fun hasDroidOrientation(component: JComponent): Boolean =
+    private fun suitsDroid(component: JComponent): Boolean = currentStyle() != null &&
         progressBar.orientation == SwingConstants.HORIZONTAL && component.componentOrientation.isLeftToRight
 
     /** A bar without a height has not been laid out yet, so it does not count as thin. */

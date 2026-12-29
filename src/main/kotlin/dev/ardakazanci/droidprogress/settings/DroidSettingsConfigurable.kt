@@ -1,6 +1,7 @@
 package dev.ardakazanci.droidprogress.settings
 
 import com.intellij.openapi.options.SearchableConfigurable
+import dev.ardakazanci.droidprogress.ui.refreshProgressBars
 import javax.swing.JComponent
 
 internal class DroidSettingsConfigurable : SearchableConfigurable {
@@ -10,16 +11,29 @@ internal class DroidSettingsConfigurable : SearchableConfigurable {
 
     override fun getDisplayName(): String = "Droid Progress Bar"
 
-    override fun createComponent(): JComponent = DroidPickerPanel(DroidSettings.getInstance().style).also { panel = it }
+    override fun createComponent(): JComponent {
+        val settings = DroidSettings.getInstance()
+        return DroidPickerPanel(settings.style, settings.showsDroid).also { panel = it }
+    }
 
-    override fun isModified(): Boolean = panel?.let { it.selectedStyle != DroidSettings.getInstance().style } ?: false
+    override fun isModified(): Boolean {
+        val panel = panel ?: return false
+        val settings = DroidSettings.getInstance()
+        return panel.selectedStyle != settings.style || panel.showsDroid != settings.showsDroid
+    }
 
     override fun apply() {
-        panel?.let { DroidSettings.getInstance().style = it.selectedStyle }
+        val panel = panel ?: return
+        val settings = DroidSettings.getInstance()
+        settings.style = panel.selectedStyle
+        settings.showsDroid = panel.showsDroid
+        refreshProgressBars()
     }
 
     override fun reset() {
-        panel?.selectedStyle = DroidSettings.getInstance().style
+        val settings = DroidSettings.getInstance()
+        panel?.selectedStyle = settings.style
+        panel?.showsDroid = settings.showsDroid
     }
 
     override fun disposeUIResources() {
