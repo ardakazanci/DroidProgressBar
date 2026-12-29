@@ -1,7 +1,9 @@
 package dev.ardakazanci.droidprogress.ui
 
+import com.intellij.ui.JBColor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.awt.Color
@@ -123,6 +125,54 @@ class DroidProgressBarUiTest {
         progressBar.ui = null
     }
 
+    @Test
+    fun `determinate fill grows with the value and leaves the rest of the track visible`() = onEdt {
+        val progressBar = progressBar(height = 28)
+
+        fun lineColors(value: Int): List<Int> {
+            progressBar.value = value
+            val image = paint(progressBar)
+            return (2 until image.width - 2).map { x -> image.getRGB(x, LINE_CENTER_Y) }
+        }
+
+        val empty = lineColors(0)
+        val half = lineColors(50)
+        val full = lineColors(100)
+
+        assertEquals("An empty bar has a single track color", 1, empty.toSet().size)
+        assertEquals("A full bar has a single fill color", 1, full.toSet().size)
+        assertNotEquals(empty.first(), full.first())
+        assertEquals(full.first(), half.first())
+        assertEquals(empty.last(), half.last())
+        assertEquals(half.size / 2.0, half.count { it == full.first() }.toDouble(), 2.0)
+    }
+
+    @Test
+    fun `line colors follow the light and dark themes`() = onEdt {
+        val progressBar = progressBar(height = 28).apply { value = 50 }
+        val wasDark = !JBColor.isBright()
+        try {
+            val (light, dark) = listOf(false, true).map { isDark ->
+                JBColor.setDark(isDark)
+                val image = paint(progressBar)
+                image.getRGB(10, LINE_CENTER_Y) to image.getRGB(210, LINE_CENTER_Y)
+            }
+            assertNotEquals(light.first, dark.first)
+            assertNotEquals(light.second, dark.second)
+        } finally {
+            JBColor.setDark(wasDark)
+        }
+    }
+
+    @Test
+    fun `indeterminate progress has no line`() = onEdt {
+        val progressBar = progressBar(height = 28).apply { isIndeterminate = true }
+
+        val image = paint(progressBar)
+
+        assertTrue((0 until 60).all { x -> (0 until image.height).all { y -> image.getRGB(x, y) == 0 } })
+    }
+
     private fun progressBar(width: Int = 220, height: Int = 40): JProgressBar =
         JProgressBar(0, 100).apply {
             setSize(width, height)
@@ -133,6 +183,11 @@ class DroidProgressBarUiTest {
         val image = BufferedImage(progressBar.width, progressBar.height, BufferedImage.TYPE_INT_ARGB)
         image.createGraphics().use { graphics -> progressBar.paint(graphics) }
         return image
+    }
+
+    private companion object {
+        /** In a 28 px bar, the 24 px Droid and the 3 px line leave the line at 24 to 27. */
+        const val LINE_CENTER_Y = 25
     }
 
     private fun onEdt(block: () -> Unit) {

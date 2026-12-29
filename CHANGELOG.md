@@ -9,6 +9,7 @@
 - Four animated Android robots: Walker, Greeter, Dancer, and Bouncer.
 - Smart Droid, the new default, which walks with determinate progress and waves during indeterminate tasks.
 - A settings page with animated cards and a live preview for choosing a character.
+- A thin track and fill in the theme's colors that show how far a determinate task has come.
 
 ### Changed
 
