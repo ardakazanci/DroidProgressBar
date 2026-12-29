@@ -42,6 +42,30 @@ class IdeStyleFallbackTest : BasePlatformTestCase() {
         for (height in 1..15) assertSameAsIde(width = 220, height = height, comparePreferredSize = false)
     }
 
+    fun `test all bars look the same as without the plugin while the Droid is off`() {
+        assertSameAsIde(width = 220, height = 28, style = null)
+        assertSameAsIde(width = 220, height = 4, style = null)
+        assertSameAsIde(width = 28, height = 140, style = null) { orientation = SwingConstants.VERTICAL }
+        assertSameAsIde(width = 220, height = 28, style = null) {
+            isStringPainted = true
+            string = "Building"
+        }
+    }
+
+    fun `test turning the Droid off and on changes an existing bar`() {
+        var style: DroidStyle? = DroidStyle.WALKER
+        val bar = bar(DroidProgressBarUi { style }, width = 220, height = 28)
+        assertTrue(bar.showsDroid())
+
+        style = null
+        assertFalse(bar.showsDroid())
+
+        style = DroidStyle.WALKER
+        assertTrue(bar.showsDroid())
+        assertEquals(28, bar.preferredSize.height)
+        assertEquals(40, bar.value)
+    }
+
     fun `test status colors are kept in the IDE style`() {
         for (status in listOf(ColorProgressBar.GREEN, ColorProgressBar.RED, ColorProgressBar.YELLOW)) {
             assertSameAsIde(width = 220, height = 4, comparePreferredSize = false) { foreground = status }
@@ -92,10 +116,11 @@ class IdeStyleFallbackTest : BasePlatformTestCase() {
         width: Int,
         height: Int,
         comparePreferredSize: Boolean = true,
+        style: DroidStyle? = DroidStyle.WALKER,
         configure: JProgressBar.() -> Unit = {},
     ) {
         val expected = bar(DarculaProgressBarUI(), width, height, configure)
-        val actual = bar(DroidProgressBarUi { DroidStyle.WALKER }, width, height, configure)
+        val actual = bar(DroidProgressBarUi { style }, width, height, configure)
 
         val expectedPixels = expected.paintToImage().pixels()
         assertTrue("The IDE painted nothing", expectedPixels.any { it != 0 })

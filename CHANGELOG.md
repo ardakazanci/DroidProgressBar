@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- A setting that turns the Droid off and brings back the IDE's own progress bars without a restart.
+
 ## [0.2.1] - 2026-12-30
 
 ### Changed

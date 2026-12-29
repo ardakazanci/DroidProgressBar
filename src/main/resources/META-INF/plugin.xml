@@ -22,7 +22,7 @@
             <li><b>Light and dark themes:</b> vector drawing stays sharp at every display scale.</li>
             <li><b>Nothing lost:</b> progress text and cancel buttons work as before.</li>
         </ul>
-        <p>To change the character, open <b>Settings | Appearance &amp; Behavior | Droid Progress Bar</b>.</p>
+        <p>To change the character or turn the Droid off, open <b>Settings | Appearance &amp; Behavior | Droid Progress Bar</b>.</p>
         <p>Vertical, right-to-left, and very thin bars keep the IDE's own style. Spinner icons are not replaced.</p>
         <p><a href="https://github.com/ardakazanci/DroidProgressBar">Source code</a> |
         <a href="https://github.com/ardakazanci/DroidProgressBar/issues">Report an issue</a></p>

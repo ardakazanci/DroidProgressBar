@@ -2,12 +2,14 @@ package dev.ardakazanci.droidprogress.settings
 
 import com.intellij.ui.JBColor
 import com.intellij.util.ui.GraphicsUtil
+import com.intellij.util.ui.ImageUtil
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.UIUtil
 import dev.ardakazanci.droidprogress.ui.DroidAnimation
 import dev.ardakazanci.droidprogress.ui.DroidMove
 import dev.ardakazanci.droidprogress.ui.DroidPainter
 import dev.ardakazanci.droidprogress.ui.DroidStyle
+import java.awt.AlphaComposite
 import java.awt.BasicStroke
 import java.awt.Cursor
 import java.awt.Dimension
@@ -16,9 +18,14 @@ import java.awt.Graphics
 import java.awt.Graphics2D
 import java.awt.RenderingHints
 import java.awt.geom.RoundRectangle2D
+import java.awt.image.BufferedImage
 import javax.swing.JToggleButton
 
-/** A selectable stage for one character. The Droid performs while its card is selected, hovered, or focused. */
+/**
+ * A selectable stage for one character. The Droid performs while its card is selected, hovered, or focused.
+ *
+ * A disabled card is dimmed, and its Droid stands still.
+ */
 internal class DroidCard(val style: DroidStyle) : JToggleButton(style.title) {
     private val animation = DroidAnimation(this)
 
@@ -40,14 +47,31 @@ internal class DroidCard(val style: DroidStyle) : JToggleButton(style.title) {
     override fun paintComponent(graphics: Graphics) {
         val copy = graphics.create() as? Graphics2D ?: return
         try {
-            copy.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-            copy.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE)
-            paintStage(copy)
-            paintDroid(copy)
-            paintTitle(copy)
+            if (isEnabled) paintCard(copy) else paintDimmedCard(copy)
         } finally {
             copy.dispose()
         }
+    }
+
+    private fun paintCard(graphics: Graphics2D) {
+        graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+        graphics.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE)
+        paintStage(graphics)
+        paintDroid(graphics)
+        paintTitle(graphics)
+    }
+
+    /** Dims the finished card as a whole, because the Droid's overlapping parts would show through each other. */
+    private fun paintDimmedCard(graphics: Graphics2D) {
+        val image = ImageUtil.createImage(graphics, width, height, BufferedImage.TYPE_INT_ARGB)
+        val imageGraphics = image.createGraphics()
+        try {
+            paintCard(imageGraphics)
+        } finally {
+            imageGraphics.dispose()
+        }
+        graphics.composite = AlphaComposite.SrcOver.derive(DISABLED_OPACITY)
+        UIUtil.drawImage(graphics, image, 0, 0, null)
     }
 
     private fun paintStage(graphics: Graphics2D) {
@@ -73,7 +97,7 @@ internal class DroidCard(val style: DroidStyle) : JToggleButton(style.title) {
     }
 
     private fun paintDroid(graphics: Graphics2D) {
-        val performing = isSelected || model.isRollover || isFocusOwner
+        val performing = isEnabled && (isSelected || model.isRollover || isFocusOwner)
         val move = if (performing) performedMove() else style.determinateMove
         val phase = if (performing) DroidAnimation.currentPhase() else move.restPhase
 
@@ -109,6 +133,7 @@ internal class DroidCard(val style: DroidStyle) : JToggleButton(style.title) {
     private companion object {
         const val DROID_HEIGHT = 74
         const val FLOOR_Y = 92
+        const val DISABLED_OPACITY = 0.4f
 
         val SELECTED_BORDER = JBColor(0x1E9E57, 0x3DDC84)
         val IDLE_BACKGROUND = JBColor(0xFFFFFF, 0x393B40)
