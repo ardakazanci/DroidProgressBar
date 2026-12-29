@@ -80,6 +80,49 @@ class DroidProgressBarUiTest {
         assertEquals(75, rightToLeft.value)
     }
 
+    @Test
+    fun `each style paints its own determinate and indeterminate move`() = onEdt {
+        var style = DroidStyle.DANCER
+        val progressBar = JProgressBar(0, 100).apply {
+            setSize(220, 28)
+            ui = DroidProgressBarUi { style }
+        }
+
+        fun paintedWidth(): Int {
+            val image = paint(progressBar)
+            return (0 until image.width).count { x -> (0 until image.height).any { y -> image.getRGB(x, y) != 0 } }
+        }
+
+        for (candidate in DroidStyle.entries) {
+            style = candidate
+            for (indeterminate in listOf(false, true)) {
+                progressBar.isIndeterminate = indeterminate
+                assertTrue("$candidate painted nothing", paintedWidth() > 10)
+            }
+        }
+    }
+
+    @Test
+    fun `an indeterminate Droid does not run the Swing animation timer`() = onEdt {
+        var repaints = 0
+        val progressBar = object : JProgressBar(0, 100) {
+            override fun isDisplayable() = true
+            override fun repaint(delay: Long, x: Int, y: Int, width: Int, height: Int) {
+                repaints++
+            }
+        }
+        progressBar.ui = DroidProgressBarUi()
+        progressBar.isIndeterminate = true
+        repaints = 0
+
+        val waiting = java.awt.Toolkit.getDefaultToolkit().systemEventQueue.createSecondaryLoop()
+        javax.swing.Timer(400) { waiting.exit() }.apply { isRepeats = false }.start()
+        waiting.enter()
+
+        assertEquals(0, repaints)
+        progressBar.ui = null
+    }
+
     private fun progressBar(width: Int = 220, height: Int = 40): JProgressBar =
         JProgressBar(0, 100).apply {
             setSize(width, height)
