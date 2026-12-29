@@ -1,5 +1,6 @@
 package dev.ardakazanci.droidprogress.ui
 
+import com.intellij.openapi.progress.util.ColorProgressBar
 import com.intellij.ui.JBColor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -162,6 +163,30 @@ class DroidProgressBarUiTest {
         } finally {
             JBColor.setDark(wasDark)
         }
+    }
+
+    @Test
+    fun `fill shows the status and leaves the track alone`() = onEdt {
+        fun lineColors(status: String? = null, foreground: Color = Color.GRAY): Pair<Int, Int> {
+            val progressBar = progressBar(height = 28).apply {
+                value = 50
+                this.foreground = foreground
+                putClientProperty("ProgressBar.status", status)
+            }
+            val image = paint(progressBar)
+            return image.getRGB(10, LINE_CENTER_Y) to image.getRGB(210, LINE_CENTER_Y)
+        }
+
+        val normal = lineColors()
+        val fromProperty = listOf("passed", "failed", "warning").map { lineColors(status = it) }
+        val fromForeground = listOf(ColorProgressBar.GREEN, ColorProgressBar.RED, ColorProgressBar.YELLOW)
+            .map { lineColors(foreground = it) }
+
+        assertEquals("Both signals give the same result", fromProperty, fromForeground)
+        assertEquals("Every status has its own fill", 4, (fromProperty + normal).map { it.first }.toSet().size)
+        assertEquals("The track never changes", setOf(normal.second), fromProperty.map { it.second }.toSet())
+        assertEquals("Other foreground colors keep the normal fill", normal, lineColors(foreground = Color.RED))
+        assertEquals("An unknown status keeps the normal fill", normal, lineColors(status = "other"))
     }
 
     @Test

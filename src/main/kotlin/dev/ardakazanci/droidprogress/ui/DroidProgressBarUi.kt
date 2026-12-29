@@ -1,8 +1,10 @@
 package dev.ardakazanci.droidprogress.ui
 
+import com.intellij.openapi.progress.util.ColorProgressBar
 import com.intellij.ui.JBColor
 import com.intellij.util.ui.JBUI
 import dev.ardakazanci.droidprogress.settings.DroidSettings
+import java.awt.Color
 import java.awt.Dimension
 import java.awt.Graphics
 import java.awt.Graphics2D
@@ -132,7 +134,7 @@ class DroidProgressBarUi internal constructor(
             copy.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE)
 
             val fillWidth = ProgressBarGeometry.fillWidth(line.width, progressBar.percentComplete)
-            for ((width, color) in listOf(line.width.toDouble() to TRACK_COLOR, fillWidth to FILL_COLOR)) {
+            for ((width, color) in listOf(line.width.toDouble() to TRACK_COLOR, fillWidth to fillColor())) {
                 copy.color = color
                 copy.fill(
                     RoundRectangle2D.Double(
@@ -147,6 +149,22 @@ class DroidProgressBarUi internal constructor(
             }
         } finally {
             copy.dispose()
+        }
+    }
+
+    /**
+     * The test runner reports its result through the progress bar: newer IDEs set the status property, and
+     * older ones set one of the [ColorProgressBar] colors as the foreground. Like the IDE's own progress bar,
+     * this accepts both and compares colors by identity, so other foreground colors keep the normal fill.
+     */
+    private fun fillColor(): Color {
+        val status = progressBar.getClientProperty(STATUS_KEY)
+        val foreground = progressBar.foreground
+        return when {
+            status == "failed" || foreground === ColorProgressBar.RED -> FAILED_COLOR
+            status == "passed" || foreground === ColorProgressBar.GREEN -> PASSED_COLOR
+            status == "warning" || foreground === ColorProgressBar.YELLOW -> WARNING_COLOR
+            else -> FILL_COLOR
         }
     }
 
@@ -183,8 +201,14 @@ class DroidProgressBarUi internal constructor(
         private const val ICON_HEIGHT = 24
         private const val LINE_HEIGHT = 3
 
+        // ProgressBarUtil.STATUS_KEY, which does not exist in 2024.2.
+        private const val STATUS_KEY = "ProgressBar.status"
+
         // The same theme keys and defaults as the IDE's own progress bar.
         private val TRACK_COLOR = JBColor.namedColor("ProgressBar.trackColor", JBColor(0xC4C4C4, 0x555555))
         private val FILL_COLOR = JBColor.namedColor("ProgressBar.progressColor", JBColor(0x808080, 0xA0A0A0))
+        private val PASSED_COLOR = JBColor.namedColor("ProgressBar.passedColor", JBColor(0x34B171, 0x008F50))
+        private val FAILED_COLOR = JBColor.namedColor("ProgressBar.failedColor", JBColor(0xD64F4F, 0xE74848))
+        private val WARNING_COLOR = JBColor.namedColor("ProgressBar.warningColor", JBColor(0xF0A732, 0xD9A343))
     }
 }
