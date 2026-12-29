@@ -45,7 +45,7 @@ Open **Settings | Appearance & Behavior | Droid Progress Bar** and choose a char
 - Android Studio and IntelliJ-based desktop IDEs that provide `com.intellij.modules.platform`
 - JDK 21 for development
 
-The first release covers `JProgressBar`-based indicators. Inline spinner icons are not replaced.
+The plugin covers `JProgressBar`-based indicators. Vertical, right-to-left, and very thin bars (under 16 px) keep the IDE's own style. Inline spinner icons are not replaced.
 
 ## Development
 

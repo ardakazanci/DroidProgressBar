@@ -19,6 +19,8 @@
 ### Fixed
 
 - Stopped the redundant Swing timer that repainted indeterminate progress bars.
+- Vertical and right-to-left progress bars now keep the IDE's own style instead of the basic Swing one.
+- Progress bars too thin for the Droid now use the IDE's own style.
 
 ## [0.1.0] - 2026-08-09
 

@@ -32,4 +32,4 @@ internal fun installDroidProgressBarUi() {
     UIManager.getDefaults()[factoryClass.name] = factoryClass
 }
 
-private const val PROGRESS_BAR_UI_KEY = "ProgressBarUI"
+internal const val PROGRESS_BAR_UI_KEY = "ProgressBarUI"
