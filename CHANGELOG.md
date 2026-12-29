@@ -2,6 +2,22 @@
 
 # Droid Progress Bar Changelog
 
+## [Unreleased]
+
+### Added
+
+- Four animated Android robots: Walker, Greeter, Dancer, and Bouncer.
+- Smart Droid, the new default, which walks with determinate progress and waves during indeterminate tasks.
+- A settings page with animated cards and a live preview for choosing a character.
+
+### Changed
+
+- Replaced the GIF loader with vector drawing that stays sharp at every display scale.
+
+### Fixed
+
+- Stopped the redundant Swing timer that repainted indeterminate progress bars.
+
 ## [0.1.0] - 2026-08-09
 
 ### Changed

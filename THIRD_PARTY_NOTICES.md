@@ -4,7 +4,7 @@
 
 The following files contain artwork derived from the Android robot:
 
-- `src/main/resources/loader/droid-loader.gif`
+- `src/main/kotlin/dev/ardakazanci/droidprogress/ui/DroidPainter.kt`
 - `src/main/resources/META-INF/pluginIcon.svg`
 - `src/main/resources/META-INF/pluginIcon_dark.svg`
 

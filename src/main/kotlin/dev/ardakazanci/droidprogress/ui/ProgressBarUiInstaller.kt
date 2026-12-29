@@ -27,7 +27,6 @@ class ProgressBarUiInstaller : AppLifecycleListener, LafManagerListener, Applica
 
 internal fun installDroidProgressBarUi() {
     val factoryClass = DroidProgressBarUiFactory::class.java
-    DroidProgressAssets.loaderIcon.image
 
     UIManager.put(PROGRESS_BAR_UI_KEY, factoryClass.name)
     UIManager.getDefaults()[factoryClass.name] = factoryClass

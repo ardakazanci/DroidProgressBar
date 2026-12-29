@@ -26,6 +26,13 @@
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.platform</depends>
 
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="appearance"
+                                 instance="dev.ardakazanci.droidprogress.settings.DroidSettingsConfigurable"
+                                 id="dev.ardakazanci.droidprogress.settings"
+                                 displayName="Droid Progress Bar"/>
+    </extensions>
+
     <applicationListeners>
         <listener class="dev.ardakazanci.droidprogress.ui.ProgressBarUiInstaller"
                   topic="com.intellij.ide.AppLifecycleListener"/>

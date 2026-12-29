@@ -18,9 +18,24 @@ It retains the IDE's existing progress values, text, cancellation controls, and 
 ## Features
 
 - Animated determinate and indeterminate progress indicators
-- Stationary animation during indeterminate tasks
+- Four characters to choose from, plus Smart Droid, which picks the right move for the task
+- Sharp vector drawing at every display scale
 - Transparent background in light and dark IDE themes
 - Existing progress text and cancellation behavior remain intact
+
+## Pick your Droid
+
+Open **Settings | Appearance & Behavior | Droid Progress Bar** and choose a character. The live preview shows it before you apply the change.
+
+![Choosing a Droid character in the settings page](docs/images/droid-picker.gif)
+
+| Character | What it does |
+|---|---|
+| Smart Droid (default) | Walks with the progress and waves when the end is not known yet |
+| Walker | Waddles along, swinging its arms |
+| Greeter | Waves, winks, and hops |
+| Dancer | Sways and throws its arms up |
+| Bouncer | Just the head, bouncing |
 
 ## Compatibility
 
