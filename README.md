@@ -13,7 +13,7 @@ Droid Progress Bar replaces supported horizontal progress indicators in Android 
 
 It retains the IDE's existing progress values, text, cancellation controls, and light/dark theme compatibility.
 
-[![Droid Progress Bar preview](docs/marketplace/droid-progress-bar-preview.png)](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true)
+[![An Android robot waves next to the plugin name, above a build progress bar that it walks along](docs/marketplace/droid-progress-bar-preview.png)](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true)
 
 ## Features
 
@@ -25,11 +25,15 @@ It retains the IDE's existing progress values, text, cancellation controls, and 
 - Transparent background in light and dark IDE themes
 - Existing progress text and cancellation behavior remain intact
 
+![Known and unknown progress in dark and light themes](docs/marketplace/progress.png)
+
+![Passed, failed, and warning colors in the test runner](docs/marketplace/test-results.png)
+
 ## Pick your Droid
 
 Open **Settings | Appearance & Behavior | Droid Progress Bar** and choose a character. The live preview shows it before you apply the change.
 
-![Choosing a Droid character in the settings page](docs/images/droid-picker.gif)
+![Choosing a Droid character in the settings page](docs/marketplace/droid-characters.gif)
 
 | Character | What it does |
 |---|---|

@@ -13,13 +13,23 @@
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Animated Droid progress indicators for IntelliJ-based IDEs.<br><br>
-        Replaces supported horizontal progress bars with an animated character while retaining progress values,
-        text, cancellation controls, and light/dark theme compatibility.<br><br>
-        The Android robot is reproduced or modified from work created and shared by Google and used according to
+        <p>Shows an animated Android robot on the progress bars of Android Studio and other IntelliJ-based IDEs.</p>
+        <p>The Droid walks along the bar while your project builds, and waves when the end is not known yet.</p>
+        <ul>
+            <li><b>Five styles:</b> choose Smart Droid, Walker, Greeter, Dancer, or Bouncer, with a live preview.</li>
+            <li><b>Visible progress:</b> a thin fill in your theme's colors shows how far the task has come.</li>
+            <li><b>Test results:</b> the fill turns green, red, or yellow in the test runner.</li>
+            <li><b>Light and dark themes:</b> vector drawing stays sharp at every display scale.</li>
+            <li><b>Nothing lost:</b> progress text and cancel buttons work as before.</li>
+        </ul>
+        <p>To change the character, open <b>Settings | Appearance &amp; Behavior | Droid Progress Bar</b>.</p>
+        <p>Vertical, right-to-left, and very thin bars keep the IDE's own style. Spinner icons are not replaced.</p>
+        <p><a href="https://github.com/ardakazanci/DroidProgressBar">Source code</a> |
+        <a href="https://github.com/ardakazanci/DroidProgressBar/issues">Report an issue</a></p>
+        <p>The Android robot is reproduced or modified from work created and shared by Google and used according to
         terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0
         Attribution License</a>.<br>
-        Android is a trademark of Google LLC.
+        Android is a trademark of Google LLC.</p>
         ]]></description>
 
     <!-- Product and plugin compatibility requirements.
