@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+### Changed
+
+- Redesigned the plugin icon with the new waving Droid on a progress line.
+
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - Four animated Android robots: Walker, Greeter, Dancer, and Bouncer.
