@@ -20,6 +20,7 @@ It retains the IDE's existing progress values, text, cancellation controls, and 
 - Animated determinate and indeterminate progress indicators
 - Four characters to choose from, plus Smart Droid, which picks the right move for the task
 - Sharp vector drawing at every display scale
+- A thin track and fill in your theme's colors that show how far a task has come
 - Transparent background in light and dark IDE themes
 - Existing progress text and cancellation behavior remain intact
 

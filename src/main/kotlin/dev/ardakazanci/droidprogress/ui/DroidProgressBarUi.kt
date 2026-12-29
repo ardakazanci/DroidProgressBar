@@ -1,11 +1,14 @@
 package dev.ardakazanci.droidprogress.ui
 
+import com.intellij.ui.JBColor
 import com.intellij.util.ui.JBUI
 import dev.ardakazanci.droidprogress.settings.DroidSettings
 import java.awt.Dimension
 import java.awt.Graphics
 import java.awt.Graphics2D
 import java.awt.Rectangle
+import java.awt.RenderingHints
+import java.awt.geom.RoundRectangle2D
 import javax.swing.JComponent
 import javax.swing.SwingConstants
 import javax.swing.UIManager
@@ -61,8 +64,13 @@ class DroidProgressBarUi internal constructor(
 
         val move = currentStyle().determinateMove
         val track = trackBounds()
-        val iconSize = iconSizeFor(track, move)
-        if (iconSize.width <= 0 || iconSize.height <= 0) return
+        if (track.width <= 0 || track.height <= 0) return
+
+        // The Droid stands on the line, and the two are centered together.
+        val lineHeight = minOf(JBUI.scale(LINE_HEIGHT), track.height)
+        val iconSize = iconSizeFor(track.width, track.height - lineHeight, move)
+        val y = ProgressBarGeometry.centeredY(track.y, track.height, iconSize.height + lineHeight)
+        paintLine(graphics, Rectangle(track.x, y + iconSize.height, track.width, lineHeight))
 
         val x = ProgressBarGeometry.determinateX(
             trackX = track.x,
@@ -70,8 +78,7 @@ class DroidProgressBarUi internal constructor(
             iconWidth = iconSize.width,
             fraction = progressBar.percentComplete,
         )
-        val y = ProgressBarGeometry.centeredY(track.y, track.height, iconSize.height)
-        paintDroid(graphics, move, x, y, iconSize)
+        if (iconSize.height > 0) paintDroid(graphics, move, x, y, iconSize)
         paintProgressString(graphics, track)
     }
 
@@ -85,7 +92,7 @@ class DroidProgressBarUi internal constructor(
 
         val move = currentStyle().indeterminateMove
         val track = trackBounds()
-        val iconSize = iconSizeFor(track, move)
+        val iconSize = iconSizeFor(track.width, track.height, move)
         if (iconSize.width <= 0 || iconSize.height <= 0) return
 
         val x = ProgressBarGeometry.centeredX(track.x, track.width, iconSize.width)
@@ -107,15 +114,40 @@ class DroidProgressBarUi internal constructor(
         )
     }
 
-    private fun iconSizeFor(track: Rectangle, move: DroidMove): Dimension {
-        val maximumHeight = minOf(JBUI.scale(ICON_HEIGHT), track.height)
-        if (track.width <= 0 || maximumHeight <= 0) return Dimension(0, 0)
+    private fun iconSizeFor(availableWidth: Int, availableHeight: Int, move: DroidMove): Dimension {
+        val maximumHeight = minOf(JBUI.scale(ICON_HEIGHT), availableHeight)
+        if (availableWidth <= 0 || maximumHeight <= 0) return Dimension(0, 0)
 
-        val scale = minOf(track.width / move.canvasWidth, maximumHeight / move.canvasHeight)
+        val scale = minOf(availableWidth / move.canvasWidth, maximumHeight / move.canvasHeight)
         return Dimension(
             (move.canvasWidth * scale).roundToInt().coerceAtLeast(1),
             (move.canvasHeight * scale).roundToInt().coerceAtLeast(1),
         )
+    }
+
+    private fun paintLine(graphics: Graphics, line: Rectangle) {
+        val copy = graphics.create() as? Graphics2D ?: return
+        try {
+            copy.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+            copy.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE)
+
+            val fillWidth = ProgressBarGeometry.fillWidth(line.width, progressBar.percentComplete)
+            for ((width, color) in listOf(line.width.toDouble() to TRACK_COLOR, fillWidth to FILL_COLOR)) {
+                copy.color = color
+                copy.fill(
+                    RoundRectangle2D.Double(
+                        line.x.toDouble(),
+                        line.y.toDouble(),
+                        width,
+                        line.height.toDouble(),
+                        line.height.toDouble(),
+                        line.height.toDouble(),
+                    ),
+                )
+            }
+        } finally {
+            copy.dispose()
+        }
     }
 
     private fun paintDroid(graphics: Graphics, move: DroidMove, x: Int, y: Int, iconSize: Dimension) {
@@ -149,5 +181,10 @@ class DroidProgressBarUi internal constructor(
     companion object {
         private const val PREFERRED_HEIGHT = 28
         private const val ICON_HEIGHT = 24
+        private const val LINE_HEIGHT = 3
+
+        // The same theme keys and defaults as the IDE's own progress bar.
+        private val TRACK_COLOR = JBColor.namedColor("ProgressBar.trackColor", JBColor(0xC4C4C4, 0x555555))
+        private val FILL_COLOR = JBColor.namedColor("ProgressBar.progressColor", JBColor(0x808080, 0xA0A0A0))
     }
 }
