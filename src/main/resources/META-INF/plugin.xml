@@ -24,6 +24,9 @@
         </ul>
         <p>To change the character or turn the Droid off, open <b>Settings | Appearance &amp; Behavior | Droid Progress Bar</b>.</p>
         <p>Vertical, right-to-left, and very thin bars keep the IDE's own style. Spinner icons are not replaced.</p>
+        <p>If the Droid makes your builds a little more fun, come say hi on
+        <a href="https://github.com/ardakazanci/DroidProgressBar">GitHub</a>. You can follow the project there, and a star
+        would really make my day. Thank you!</p>
         <p><a href="https://github.com/ardakazanci/DroidProgressBar">Source code</a> |
         <a href="https://github.com/ardakazanci/DroidProgressBar/issues">Report an issue</a></p>
         <p>The Android robot is reproduced or modified from work created and shared by Google and used according to
