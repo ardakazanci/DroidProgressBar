@@ -1,8 +1,20 @@
-# Droid Progress Bar
+# Droid Progress Bar for Android Studio and JetBrains IDEs
 
 <p align="center">
   <a href="https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true">
     <img src="https://img.shields.io/badge/JetBrains_Marketplace-Install-000000?logo=jetbrains" alt="Install from JetBrains Marketplace">
+  </a>
+  <a href="https://plugins.jetbrains.com/plugin/33446-droid-progress-bar/versions">
+    <img src="https://img.shields.io/jetbrains/plugin/v/33446?label=version" alt="Latest version">
+  </a>
+  <a href="https://plugins.jetbrains.com/plugin/33446-droid-progress-bar">
+    <img src="https://img.shields.io/jetbrains/plugin/d/33446" alt="Downloads">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/ardakazanci/DroidProgressBar?color=blue" alt="MIT license">
+  </a>
+  <a href="https://github.com/sponsors/ardakazanci">
+    <img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub">
   </a>
   <a href="https://buymeacoffee.com/ardakazanci">
     <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=000000" alt="Support on Buy Me a Coffee">
@@ -14,6 +26,10 @@ Droid Progress Bar replaces supported horizontal progress indicators in Android 
 It retains the IDE's existing progress values, text, cancellation controls, and light/dark theme compatibility.
 
 [![An Android robot waves next to the plugin name, above a build progress bar that it walks along](docs/marketplace/droid-progress-bar-preview.png)](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar?noRedirect=true)
+
+## Installation
+
+In your IDE, open **Settings | Plugins | Marketplace**, search for **Droid Progress Bar** and choose **Install**. You can also start from the [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/33446-droid-progress-bar).
 
 ## Features
 
@@ -65,7 +81,7 @@ The plugin covers `JProgressBar`-based indicators. Vertical, right-to-left, and 
 
 The installable ZIP is generated under `build/distributions/`.
 
-## Local installation
+## Install from source
 
 1. Run `./gradlew buildPlugin`.
 2. Open **Settings | Plugins** in the target IDE.
